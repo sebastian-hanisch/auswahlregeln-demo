@@ -124,7 +124,7 @@ Mit Belegstufe (V = im Volltext eingesehen, A = nur Zusammenfassung, S = Sekund�
 
 ## Tests
 
-843 Tests (`pytest --collect-only -q tests`), Laufzeit in einem Prozess rund 100 Sekunden (gemessen). Zusammensetzung: kopierter Rundtour-Kern (Zufall, Szenario, Zugarten, Akzeptanz, Suche, Statistik, vier Auswahlregeln) und Kopier-Tests; eigene Regeln und Belohnungen je Einheit; Handbeispiel in Brüchen; Orakel (Regeln gegen Brüche auf 50 Zufallsfolgen, Nachrechner der Spur, Optimum per Aufzählung bei 8 Städten); Eigenschaften und Zweig-Tests; eingefrorene Messung (Aufbau, Neurechnung als Band); Aussagen der README; Verdikte; Randfälle und Reglermaximum; Presets, Layout, App-Läufe, Footer, Laufzeit-Importe.
+848 Tests (`pytest --collect-only -q tests`), Laufzeit in einem Prozess rund 100 Sekunden (gemessen). Zusammensetzung: kopierter Rundtour-Kern (Zufall, Szenario, Zugarten, Akzeptanz, Suche, Statistik, vier Auswahlregeln) und Kopier-Tests; eigene Regeln und Belohnungen je Einheit; Handbeispiel in Brüchen; Orakel (Regeln gegen Brüche auf 50 Zufallsfolgen, Nachrechner der Spur, Optimum per Aufzählung bei 8 Städten); Eigenschaften und Zweig-Tests; eingefrorene Messung (Aufbau, Neurechnung als Band); Aussagen der README; Verdikte; Randfälle und Reglermaximum; Presets, Layout, App-Läufe, Footer, Laufzeit-Importe.
 
 ## Dateistruktur
 
