@@ -226,7 +226,7 @@ def satz_verduennung() -> str:
         f"**Kontrolle „weniger lernen“ (nur Choice Function, Late Acceptance):** Eine Choice Function mit Standardbelohnung, die in {de(100 * v['p'], 0)} % "
         f"der Anwendungen würfelt statt ihrer Wertung zu folgen, setzt {de(v['anteil'], 1)} % der Anwendungen auf `2opt_b5` (Ziel: die {de(v['ziel'], 1)} % "
         f"der Choice Function mit „nur Bestwert“; die Stärke wurde auf 30 anderen Instanzen gesucht). Ihr Abstand minus der Abstand mit „nur Bestwert“: "
-        f"{zahl(v['d'][0])} bei kleinem und {zahl(v['d'][1])} bei großem Budget (negativ: die verdünnte Regel ist besser). Nach der vorab gesetzten "
+        f"{zahl(v['d'][0])} bei kleinem und {zahl(v['d'][1])} bei großem Budget (negativ: die verdünnte Regel ist besser; bei den übrigen Unterschieden ist es umgekehrt). Nach der vorab gesetzten "
         f"Marke von {de(C.VERD_MARKE, 1)} Punkten bei großem Budget ist bloßes Verdünnen hier nicht um die Marke schlechter als die andere Belohnung "
         "(Gleichwertigkeit ist damit nicht gezeigt); dass die bessere Gutschrift der Grund der Besserung ist, belegt diese Messung für die Choice Function "
         "nicht. Gegen Zufall liegt die verdünnte Regel bei "

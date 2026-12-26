@@ -81,7 +81,7 @@ ASSUMPTIONS_MARKDOWN = """
 7. **Zähleinheit:** Gleiche Auswertungszahl vergleicht Regeln mit verschiedenem Verwaltungsaufwand nur begrenzt; Rechenzeit ist hier kein Befund.
 8. **Einstellung:** Je Regel sind nur ein Parameter und drei Werte gemessen, unter zwei Akzeptanzregeln. Für andere Bereiche ist nichts ausgeschlossen.
 9. **Nicht gemessen:** zustandsabhängige Auswahl, eine Lernphase als Parameter, die Verzerrung von Schätzungen nach adaptiver Auswahl, andere Zugmengen als alle acht und ohne `2opt_b5`, Sintflut und Annealing.
-10. **Nutzen im Betrieb:** nicht belegt. Die Rundtouren sind erzeugt; es gibt keine reale Datenquelle, und in den gelesenen Quellen gab es keine Messung, ob eine solche Auswahlregel in Logistik, Lager oder Fertigung bessere Entscheidungen liefert.
+10. **Nutzen im Betrieb:** nicht belegt. Die Rundtouren sind erzeugt; es gibt keine reale Datenquelle, und ob eine solche Auswahlregel im Betrieb in Logistik, Lager oder Fertigung bessere Entscheidungen liefert, misst diese Demo nicht.
 """
 
 FORMELN = (
@@ -107,19 +107,13 @@ FORMELN = (
 FORMEL_NACHSATZ = """
 **Was die Formeln nicht zeigen.** Choice Function: $\\varphi$ startet bei 0,5, springt nach einem Erfolg ($r>0$) auf 0,99 und sinkt sonst je
 Schritt um 0,01 bis auf 0,01; Gleichstände löst ein Zufallswert unter $10^{-9}$. UCB wählt zuerst jede Zugart einmal; $S_j$ und $n_j$ werden je
-Anwendung mit $\\gamma$ abgewertet. Der Zufallsgradient behält die Zugart nach $r>0$ und würfelt sonst neu. „Ohne Kostenbezug“ lässt $c_h$ im
+Anwendung mit $\\gamma$ abgewertet. Die Demo führt ein einziges $\\varphi$ für alle Zugarten. Der Zufallsgradient behält die Zugart nach $r>0$ und würfelt sonst neu. „Ohne Kostenbezug“ lässt $c_h$ im
 Nenner weg; „Rang“ und „gleitendes Mittel“ stehen in der Tabelle der Belohnungen oben. Eine Verbesserung zählt erst ab $10^{-9}$.
 
 **Beweisbar und als Eigenschaft getestet:** $W\\ge 1$ (jede strenge Verkürzung wird unter allen drei Akzeptanzregeln angenommen, und der Bestwert
 fällt höchstens um die Summe der Verkürzungen). Unter „nur besser“ gilt $W=1$ und $r^{\\mathrm{best}}=r$, solange die Kappung bei 1 nicht greift.
 
-**Quellen (mit Belegstufe: V = im Volltext eingesehen, A = nur Zusammenfassung, S = Sekundärquelle).** Burke u. a. 2013, „Hyper-heuristics: a survey
-of the state of the art“, JORS 64(12) (V: Auswahl und Akzeptanz als getrennte Bausteine, Kreditzuweisung als Begriff der adaptiven Operatorwahl).
-Bilgin, Özcan, Korkmaz 2007 und Özcan u. a. 2008 (V: die Akzeptanz wirkte dort stärker als die Auswahl; Prüfungspläne und Testfunktionen, keine
-Touren). Drake, Özcan, Burke 2012 (V: Choice Function mit Paarterm und Zeit). Cowling u. a. 2000 und 2001 (nur aus zweiter Hand, Original nicht
-gelesen). Fialho u. a. 2010 (S: Kreditzuweisung als Baustein bandit-basierter Operatorwahl). Lissovoi u. a. 2020 (A: Lernen verbessert nicht
-notwendig; Bit-Funktionen). Branke u. a. 2016 (V: begrenzte Gültigkeit des Vergleichs bei gleicher Auswertungszahl). Die UCB-Grundform steht in
-der Demo „bandit-demo“; die Originalarbeit wurde hier nicht eingesehen. Nichts davon ist neu; neu ist nur die Vorführung mit Zähleinheit.
+**Quellen.** Burke u. a. 2013, „Hyper-heuristics: a survey of the state of the art“, Journal of the Operational Research Society 64(12): Auswahl und Akzeptanz als getrennte Bausteine, Kreditzuweisung als Begriff der adaptiven Operatorwahl. Bilgin, Özcan, Korkmaz 2007 und Özcan u. a. 2008: die Akzeptanz wirkte dort stärker als die Auswahl (Prüfungspläne und Testfunktionen, keine Touren). Drake, Özcan, Burke 2012: die Choice Function nach Cowling u. a. mit Paarterm und Zeit und eine abgewandelte Fassung, deren Gewicht nach einer Verbesserung auf 0,99 springt und sonst je Schritt um 0,01 bis auf 0,01 sinkt; dort führt jede Heuristik ein eigenes Gewicht, die Demo ein gemeinsames. Fialho u. a. 2010: Kreditzuweisung und Operatorwahl als die zwei Teile der adaptiven Operatorwahl; die Verbesserung wird gegen Bestwert, Median oder Elternlösung gemessen. Lissovoi, Oliveto, Warwicker (arXiv:1801.07546): auf der Bit-Funktion LeadingOnes zeigen die einfachen Regeln, darunter der Zufallsgradient, keine Lernwirkung; mit längerer Messzeit passt sich ein verallgemeinerter Zufallsgradient an. Branke u. a. 2016: ein Vergleich von Hyperheuristiken bei gleicher Zahl der Auswertungen ist nur begrenzt gültig. Auer, Cesa-Bianchi, Fischer 2002, Machine Learning 47: UCB1 wählt den Arm mit dem größten Mittel plus √(2 ln n / n_j); die Demo ergänzt den Faktor c, das Vergessen γ und die Normierung durch die größte Belohnung. Neuheit wird nicht beansprucht.
 """
 
 NACHBARN = """
